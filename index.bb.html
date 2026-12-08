@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARU SMART IDOL 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      color: #ffffff;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 215, 90, 0.2) 0%, transparent 62%),
+        linear-gradient(180deg, #120c02 0%, #070501 55%, #000000 100%);
+    }
+
+    .wrap {
+      height: 100dvh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 16px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+
+    .pill-btn {
+      background: linear-gradient(180deg, rgba(45, 32, 4, 0.92), rgba(14, 10, 1, 0.95));
+      border: 1px solid rgba(255, 223, 115, 0.72);
+      color: #ffea9f;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: linear-gradient(180deg, #fff3ad 0%, #e0b028 100%);
+      color: #231500;
+    }
+
+    .grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slot {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 14px;
+      border: 1px dashed rgba(242, 206, 90, 0.35);
+      background: rgba(255, 216, 85, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 225, 125, 0.45);
+      font-weight: 800;
+      font-size: clamp(14px, 2vh, 22px);
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      perspective: 1100px;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s ease;
+    }
+
+    .card.flipped .inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* หลังไพ่ทองสว่างไล่เฉด */
+    .back {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 240, 0.72) 0%, transparent 58%),
+        linear-gradient(160deg, #fff6c2 0%, #f5cf58 42%, #c99216 78%, #fff1a8 100%);
+      border: 1.5px solid #fff5be;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 4px rgba(122, 77, 0, 0.22),
+        inset 0 0 0 5px rgba(255, 250, 215, 0.65);
+    }
+
+    .sparkle-four {
+      position: absolute;
+      color: #6b4100;
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0.75;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .s-tl { top: 8px; left: 9px; }
+    .s-bl { bottom: 8px; left: 9px; }
+    .s-br { bottom: 8px; right: 9px; }
+
+    .logo-badge {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: clamp(46px, 6.2vw, 72px);
+      height: auto;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(92, 54, 0, 0.55));
+    }
+
+    .logo-badge svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diamond {
+      width: clamp(36px, 5.2vh, 58px);
+      height: clamp(36px, 5.2vh, 58px);
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #fffef2 0%, #ffe382 55%, #d69e1c 100%);
+      border: 1.5px solid #7d4e00;
+      box-shadow: 0 4px 12px rgba(92, 54, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .num {
+      transform: rotate(-45deg);
+      font-size: clamp(16px, 2.5vh, 28px);
+      font-weight: 900;
+      line-height: 1;
+      color: #4a2c00;
+    }
+
+    .card-sub {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: clamp(8px, 1.05vh, 11px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #5e3800;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .front {
+      background: linear-gradient(175deg, #fffef6 0%, #fff2b8 55%, #f2d05c 100%);
+      color: #462b00;
+      transform: rotateY(180deg);
+      border: 1.5px solid #c99216;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .fnum {
+      font-size: clamp(12px, 1.8vh, 20px);
+      font-weight: 900;
+      color: #876006;
+      line-height: 1;
+    }
+
+    .fline {
+      width: 28px;
+      height: 2px;
+      background: #c99216;
+      margin: 4px auto;
+    }
+
+    .kw {
+      font-size: clamp(12px, 2.1vh, 21px);
+      font-weight: 900;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(520px, 100%);
+      background: linear-gradient(180deg, #fffef6 0%, #ffef9e 55%, #f2cf58 100%);
+      border: 3px solid #c99216;
+      border-radius: 26px;
+      padding: 26px 24px 22px;
+      text-align: center;
+      color: #462b00;
+      animation: pop 0.28s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .m-label {
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      font-weight: 800;
+      color: #876006;
+    }
+
+    .m-num {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1;
+      color: #5e3800;
+    }
+
+    .m-kw {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 8px 0 22px;
+      word-break: break-word;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 15px;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(180deg, #fff6a4 0%, #f5c44e 52%, #c68e13 100%);
+      color: #3a2200;
+    }
+
+    .close {
+      margin-top: 10px;
+      background: none;
+      border: 0;
+      color: #876006;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .finish {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .finish h2 {
+      font-size: 28px;
+      color: #ffe27a;
+    }
+
+    .finish p {
+      color: #e8dcc0;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="pill-btn" type="button" onclick="reshuffleKeepRemoved()">สุ่มใหม่</button>
+      <button class="pill-btn" type="button" onclick="resetGame()">รีเซ็ต / เริ่มใหม่</button>
+    </div>
+
+    <div class="grid" id="board"></div>
+
+    <div class="finish" id="finish">
+      <h2>เปิดครบทั้ง 20 ใบแล้ว</h2>
+      <p>กดปุ่ม "รีเซ็ต / เริ่มใหม่" เพื่อเริ่มรอบถัดไป</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="m-label">CARD NUMBER</div>
+      <div class="m-num" id="mNum">1</div>
+      <div class="m-kw" id="mKw"></div>
+      <button class="btn" type="button" onclick="nextCard()">เริ่มใบต่อไป</button>
+      <button class="close" type="button" onclick="closeModal()">ปิดไว้ก่อน</button>
+    </div>
+  </div>
+
+  <script>
+    var RAW_KEYWORDS = [
+      "ความเสียสละ",
+      "ความเท่าเทียม",
+      "จิตสาธารณะ",
+      "ความล้มเหลว",
+      "เทคโนโลยี",
+      "ความสำเร็จ",
+      "ปัญญาประดิษฐ์/AI",
+      "ความเหลื่อมล้ำ",
+      "ความคิดสร้างสรรค์",
+      "การเรียนรู้ตลอดชีวิต",
+      "วิสัยทัศน์",
+      "ภาวะผู้นำ",
+      "ทัศนคติ",
+      "การสื่อสาร",
+      "การรู้เท่าทันสื่อ",
+      "ความท้าทาย",
+      "การพัฒนาท้องถิ่น",
+      "เป้าหมายชีวิต",
+      "ความรับผิดชอบต่อสังคม",
+      "การเปลี่ยนแปลง"
+    ];
+
+    var LOGO_SVG =
+      '<div class="logo-badge" aria-hidden="true">' +
+        '<svg viewBox="0 0 120 56" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M44 16 L49 6 L60 13 L71 6 L76 16 L73 20 L47 20 Z" fill="#5e3800"/>' +
+          '<circle cx="49" cy="5" r="1.8" fill="#5e3800"/>' +
+          '<circle cx="60" cy="4" r="2.1" fill="#5e3800"/>' +
+          '<circle cx="71" cy="5" r="1.8" fill="#5e3800"/>' +
+          '<text x="60" y="32" text-anchor="middle" fill="#4a2c00" font-size="11.5" font-weight="900" letter-spacing="0.8">ARU SMART IDOL</text>' +
+          '<text x="60" y="45" text-anchor="middle" fill="#5e3800" font-size="10.5" font-weight="800" letter-spacing="2.2">2026</text>' +
+        '</svg>' +
+      '</div>';
+
+    var deckKeywords = [];
+    var removed = [];
+    var current = null;
+
+    function shuffleArray(list) {
+      var arr = list.slice();
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function initDeck() {
+      deckKeywords = shuffleArray(RAW_KEYWORDS);
+      removed = [];
+      current = null;
+    }
+
+    function reshuffleKeepRemoved() {
+      deckKeywords = shuffleArray(RAW_KEYWORDS);
+      current = null;
+      closeModal();
+      render();
+    }
+
+    function render() {
+      var board = document.getElementById("board");
+      var finish = document.getElementById("finish");
+      board.innerHTML = "";
+
+      for (var n = 1; n <= 20; n++) {
+        if (removed.indexOf(n) !== -1) {
+          var emptySlot = document.createElement("div");
+          emptySlot.className = "slot";
+          emptySlot.textContent = n;
+          board.appendChild(emptySlot);
+          continue;
+        }
+
+        var btn = document.createElement("button");
+        btn.className = "card";
+        btn.type = "button";
+        btn.setAttribute("aria-label", "ไพ่หมายเลข " + n);
+        btn.innerHTML =
+          '<div class="inner">' +
+            '<div class="face back">' +
+              LOGO_SVG +
+              '<span class="sparkle-four s-tl">✦</span>' +
+              '<span class="sparkle-four s-bl">✦</span>' +
+              '<span class="sparkle-four s-br">✦</span>' +
+              '<div class="diamond"><div class="num">' + n + '</div></div>' +
+              '<div class="card-sub">ARU SMART IDOL</div>' +
+            '</div>' +
+            '<div class="face front">' +
+              '<div class="fnum">' + n + '</div>' +
+              '<div class="fline"></div>' +
+              '<div class="kw">' + deckKeywords[n - 1] + '</div>' +
+            '</div>' +
+          '</div>';
+
+        (function (num, button) {
+          button.onclick = function () {
+            openCard(num, button);
+          };
+        })(n, btn);
+
+        board.appendChild(btn);
+      }
+
+      var isDone = removed.length === 20;
+      board.style.display = isDone ? "none" : "grid";
+      finish.style.display = isDone ? "flex" : "none";
+    }
+
+    function openCard(n, btn) {
+      current = n;
+      btn.classList.add("flipped");
+      setTimeout(function () {
+        document.getElementById("mNum").textContent = n;
+        document.getElementById("mKw").textContent = deckKeywords[n - 1];
+        document.getElementById("overlay").classList.add("open");
+      }, 320);
+    }
+
+    function closeModal() {
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    function nextCard() {
+      if (current !== null) {
+        removed.push(current);
+      }
+      current = null;
+      closeModal();
+      render();
+    }
+
+    function resetGame() {
+      initDeck();
+      closeModal();
+      render();
+    }
+
+    document.getElementById("overlay").addEventListener("click", function (e) {
+      if (e.target.id === "overlay") {
+        closeModal();
+      }
+    });
+
+    initDeck();
+    render();
+  </script>
+</body>
+</html>
